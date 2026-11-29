@@ -1,0 +1,297 @@
+:root {
+    color-scheme: dark;
+    --bg: #08111d;
+    --panel: #101e2d;
+    --line: #26394b;
+    --fg: #e5edf5;
+    --muted: #9aafbf;
+    --accent: #62d9d0;
+    --bad: #ff8188
+}
+
+body.light {
+    color-scheme: light;
+    --bg: #edf2f6;
+    --panel: #fff;
+    --line: #ccd7df;
+    --fg: #14283b;
+    --muted: #52687b;
+    --accent: #087b77;
+    --bad: #a82e39
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Times New Roman", Times, serif
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    transition: background .25s
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 5%;
+    border-bottom: 1px solid var(--line)
+}
+
+.brand {
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    font-weight: bold
+}
+
+.brand small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-top: 5px
+}
+
+.tools,
+nav,
+.inline {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+main {
+    max-width: 1250px;
+    margin: 36px auto;
+    padding: 0 20px;
+    min-height: 75vh
+}
+
+h1 {
+    font-size: 36px;
+    margin: 12px 0
+}
+
+h2 {
+    font-size: 23px;
+    margin-top: 0
+}
+
+p,
+small {
+    color: var(--muted);
+    line-height: 1.5
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 25px;
+    border-radius: 16px;
+    margin: 12px 0;
+    animation: rise .35s ease
+}
+
+.auth {
+    max-width: 520px;
+    margin: 40px auto
+}
+
+.field {
+    position: relative;
+    margin: 12px 0
+}
+
+input,
+button,
+select {
+    font-size: 16px;
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    color: var(--fg);
+    background: var(--bg)
+}
+
+input {
+    width: 100%;
+    margin: 6px 0
+}
+
+button {
+    cursor: pointer;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: bold
+}
+
+button.secondary,
+nav button {
+    background: transparent;
+    color: var(--fg)
+}
+
+nav button.active {
+    border-color: var(--accent);
+    color: var(--accent)
+}
+
+.eye {
+    position: absolute;
+    right: 8px;
+    top: 10px;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    padding: 9px
+}
+
+.field input {
+    padding-right: 50px
+}
+
+.eye svg {
+    width: 20px;
+    height: 20px;
+    display: block
+}
+
+.link {
+    background: none;
+    border: 0;
+    color: var(--accent);
+    padding: 8px 0;
+    text-decoration: underline
+}
+
+.notice {
+    white-space: pre-wrap;
+    color: var(--accent);
+    overflow-wrap: anywhere
+}
+
+.error {
+    color: var(--bad)
+}
+
+.stat {
+    font-size: 42px;
+    color: var(--accent)
+}
+
+.bar {
+    height: 13px;
+    background: var(--bg);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 10px 0 20px
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transition: width .4s
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+    border: 1px solid var(--line)
+}
+
+.profile {
+    text-align: center
+}
+
+.profile .avatar {
+    margin: auto
+}
+
+.data {
+    text-align: left;
+    max-width: 550px;
+    margin: auto
+}
+
+.data p {
+    border-bottom: 1px solid var(--line);
+    padding: 12px;
+    overflow-wrap: anywhere
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+td,
+th {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere
+}
+
+.scroll {
+    overflow: auto
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(8px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important
+    }
+}
+
+@media(max-width:550px) {
+    header {
+        padding: 15px
+    }
+
+    .brand {
+        font-size: 18px
+    }
+
+    h1 {
+        font-size: 28px
+    }
+
+    .card {
+        padding: 17px
+    }
+}
